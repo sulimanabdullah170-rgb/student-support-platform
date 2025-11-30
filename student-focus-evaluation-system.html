@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>منصة دعم المتعثرين - حقوق الإنسان في الإسلام</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #e8f1f5, #f9fbff);
+      color: #123;
+    }
+    header {
+      background: linear-gradient(135deg, #005b6b, #0a8f8f);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    header small {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1100px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      border: 1px solid #e0ecef;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #0e5560;
+    }
+    .card-header span {
+      font-size: 0.85rem;
+      color: #777;
+    }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .subject-card {
+      background: linear-gradient(135deg, #0d7377, #14b8a6);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .subject-card p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+    .subject-card button {
+      background: #ffffff;
+      color: #0d7377;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .subject-badge {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .question-text {
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+    }
+    .options li {
+      margin-bottom: 6px;
+      background: #f3f7f9;
+      border-radius: 10px;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+    }
+    .options input[type="radio"] {
+      margin-left: 6px;
+      transform: scale(1.1);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    .btn-primary {
+      background: #0d7377;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e2edf1;
+      color: #125;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .result-box {
+      background: #f5fafb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #dde8eb;
+    }
+    .result-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: #0e5560;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      background: #e3f2fd;
+      color: #0d47a1;
+    }
+    .tag-danger {
+      background: #ffebee;
+      color: #b71c1c;
+    }
+    .tag-success {
+      background: #e8f5e9;
+      color: #1b5e20;
+    }
+    .tag-warning {
+      background: #fff8e1;
+      color: #f57f17;
+    }
+
+    .timer {
+      font-family: "Segoe UI", monospace;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>منصة قياس تقدّم الطالب المتعثر</h1>
+      <small>تطبيق عملي على مادة: حقوق الإنسان في الإسلام</small>
+    </div>
+    <div>
+      <small>نظام أسئلة متعددة الخيارات + قياس تشتّت + تقدير حرفي</small>
+    </div>
+  </header>
+
+  <main>
+    <!-- اختيار المادة -->
+    <section class="card" id="subjectSelection">
+      <div class="card-header">
+        <h2>١. اختر المقرر</h2>
+        <span>يمكن تطبيق نفس المعايير على أكثر من منهج</span>
+      </div>
+      <div class="subjects-grid" id="subjectsContainer">
+        <!-- الكروت تُنشأ من الجافاسكربت -->
+      </div>
+    </section>
+
+    <!-- منطقة الاختبار -->
+    <section class="card hidden" id="quizSection">
+      <div class="card-header">
+        <h2 id="quizTitle">الاختبار</h2>
+        <span id="quizMeta"></span>
+      </div>
+      <div id="quizBody">
+        <!-- السؤال الحالي -->
+      </div>
+    </section>
+
+    <!-- النتائج -->
+    <section class="card hidden" id="resultsSection">
+      <div class="card-header">
+        <h2>نتائج الاختبار وتحليل التشتّت</h2>
+        <span id="resultsSubject"></span>
+      </div>
+      <div id="resultsBody"></div>
+    </section>
+  </main>
+
+  <script>
+    // -----------------------
+    // بيانات المقررات والأسئلة
+    // -----------------------
+    const subjects = [
+      {
+        id: "isl_general",
+        title: "الثقافة الإسلامية العامة",
+        level: "أساسي",
+        description:
+          "اختبار قصير في موضوعات عامة: الإيمان، العبادات، والأخلاق.",
+        questions: [
+          {
+            text: "أول أركان الإسلام هو:",
+            options: ["الصلاة", "الشهادتان", "الصوم", "الزكاة"],
+            correctIndex: 1
+          },
+          {
+            text: "من مقاصد الشريعة الإسلامية:",
+            options: ["تعظيم المشقة على الناس", "إبطال العادات كلها", "حفظ الضروريات الخمس", "إلغاء المصالح"],
+            correctIndex: 2
+          },
+          {
+            text: "العبادة في الإسلام تقوم على:",
+            options: ["الخوف فقط", "الرجاء فقط", "المحبة والخوف والرجاء", "العادة والتقليد"],
+            correctIndex: 2
+          },
+          {
+            text: "من أمثلة حقوق الوالدين:",
+            options: [
+              "قطع التواصل عند الخلاف",
+              "الإحسان إليهما وطاعة المعروف",
+              "عدم السؤال عن أحوالهما",
+              "تأخير البر إلى وقت الفراغ"
+            ],
+            correctIndex: 1
+          },
+          {
+            text: "الصبر على الطاعة وعن المعصية يسمى:",
+            options: ["التواكل", "الرياضة البدنية", "الجهاد الأكبر", "التحرر"],
+            correctIndex: 2
+          },
+          {
+            text: "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه» يدل على:",
+            options: [
+              "الأنانية",
+              "الأخوة الإيمانية",
+              "ترك النصيحة",
+              "الغرور"
+            ],
+            correctIndex: 1
+          },
+          {
+            text: "القرآن الكريم هو:",
+            options: [
+              "كلام الله المنزل على محمد ﷺ",
+              "كلام الصحابة",
+              "كلام الفقهاء",
+              "مجموعة من الحكم البشرية"
+            ],
+            correctIndex: 0
+          },
+          {
+            text: "برّ الجار في الإسلام يشمل:",
+            options: [
+              "إيذاؤه عند الخلاف",
+              "كتمان الشهادة عليه",
+              "الإحسان إليه وكف الأذى عنه",
+              "التجسس عليه"
+            ],
+            correctIndex: 2
+          },
+          {
+            text: "من وسائل طلب العلم الشرعي:",
+            options: [
+              "ترك السؤال",
+              "القراءة والسؤال والحضور عند أهل العلم",
+              "العزلة التامة",
+              "الانشغال بالهوى"
+            ],
+            correctIndex: 1
+          },
+          {
+            text: "الصدق مع الله ومع الناس يؤدي إلى:",
+            options: [
+              "سوء الظن بالناس",
+              "الطمأنينة ورفعة الدرجة",
+              "ضياع الحقوق",
+              "ضعف الثقة"
+            ],
+            correctIndex: 1
+          }
+        ]
+      },
+      {
+        id: "huquq_islam",
+        title: "حقوق الإنسان في الإسلام",
+        level: "تطبيقي",
+        description:
+          "تطبيق عملي على منهج حقوق الإنسان في الإسلام.",
+        questions: [
+          {
+            text: "يقصد بحقوق الإنسان في الإسلام:",
+            options: [
+              "ما يقرره الناس بحسب أهوائهم",
+              "المزايا التي يمنحها الحاكم فقط",
+              "الحقوق التي قررها الله تعالى للإنسان تكريمًا له",
+              "الحقوق الاقتصادية دون غيرها"
+            ],
+            correctIndex: 2
+          },
+          {
+            text: "أصل تكريم الإنسان في الإسلام هو قوله تعالى:",
+            options: [
+              "\"ولقد كرمنا بني آدم\"",
+              "\"إن الإنسان خلق ضعيفًا\"",
+              "\"أحسب الناس أن يتركوا\"",
+              "\"قل هل يستوي الذين يعلمون\""
+            ],
+            correctIndex: 0
+          },
+          {
+            text: "من خصائص حقوق الإنسان في الإسلام:",
+            options: [
+              "ثباتها وعدم خضوعها للأهواء",
+              "إمكانية إلغائها متى شاء البشر",
+              "قصرها على المسلمين فقط",
+              "ارتباطها بالعنصر والجنس"
+            ],
+            correctIndex: 0
+          },
+          {
+            text: "حق الإنسان في الحياة يترتب عليه:",
+            options: [
+              "جواز الاعتداء على النفس بغير حق",
+              "تحريم القتل والانتحار والاعتداء",
+              "إباحة قتل الأبناء خوف الفقر",
+              "إسقاط القصاص مطلقًا"
+            ],
+            correctIndex: 1
+          },
+          {
+            text: "من صور حفظ الدين في الإسلام:",
+            options: [
+              "إكراه الناس على الدين بالقوة المادية",
+              "منع الدعوة والتعليم",
+              "حماية الشعائر وإقامة العبادات",
+              "إلغاء التعليم الشرعي"
+            ],
+            correctIndex: 2
+          },
+          {
+            text: "يدخل في حق الإنسان في الكرامة:",
+            options: [
+              "السبّ والسخرية منه أمام الناس",
+              "التشهير به في وسائل الإعلام",
+              "صون عرضه وتحريم الغيبة والقذف",
+              "نشر أسراره بلا إذنه"
+            ],
+            correctIndex: 2
+          },
+          {
+            text: "من حقوق الإنسان المالية في الإسلام:",
+            options: [
+              "أكل أموال الناس بالباطل",
+              "تحريم السرقة والربا والغصب",
+              "التلاعب في الميزان فقط",
+              "إسقاط الزكاة عن الأغنياء"
+            ],
+            correctIndex: 1
+          },
+          {
+            text: "حق الإنسان في الأمن يعني:",
+            options: [
+              "جواز إرهابه وتخويفه",
+              "أن يعيش آمنًا على نفسه وماله وعرضه",
+              "إبعاده عن بلده بلا سبب",
+              "منع القضاء من حمايته"
+            ],
+            correctIndex: 1
+          },
+          {
+            text: "من مصادر حقوق الإنسان في الإسلام كما في الكتاب:",
+            options: [
+              "الدساتير الوضعية فقط",
+              "الإعلانات الدولية فقط",
+              "القرآن والسنة والإجماع والقواعد الفقهية",
+              "العادات القبلية"
+            ],
+            correctIndex: 2
+          },
+          {
+            text: "الحفاظ على حقوق الإنسان في الإسلام مرتبط بـ:",
+            options: [
+              "الخضوع الكامل للهوى",
+              "تحكيم الشريعة والعدل بين الناس",
+              "القوة المادية وحدها",
+              "الانقطاع عن العالم"
+            ],
+            correctIndex: 1
+          }
+          // يمكنك الاستمرار بإضافة أسئلة أخرى هنا بنفس النمط
+        ]
+      }
+    ];
+
+    const QUESTIONS_PER_QUIZ = 10;
+
+    // -----------------------
+    // حالة الاختبار
+    // -----------------------
+    let currentSubject = null;
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let questionStartTime = null;
+    let responseTimes = [];
+
+    // -----------------------
+    // تهيئة واجهة اختيار المادة
+    // -----------------------
+    const subjectsContainer = document.getElementById("subjectsContainer");
+    const quizSection = document.getElementById("quizSection");
+    const quizBody = document.getElementById("quizBody");
+    const quizTitle = document.getElementById("quizTitle");
+    const quizMeta = document.getElementById("quizMeta");
+    const resultsSection = document.getElementById("resultsSection");
+    const resultsBody = document.getElementById("resultsBody");
+    const resultsSubject = document.getElementById("resultsSubject");
+
+    function renderSubjects() {
+      subjectsContainer.innerHTML = "";
+      subjects.forEach((subj, idx) => {
+        const card = document.createElement("div");
+        card.className = "subject-card";
+
+        card.innerHTML = `
+          <div class="subject-badge">مقرر رقم ${idx + 1}</div>
+          <h3>${subj.title}</h3>
+          <p>${subj.description}</p>
+          <button onclick="startQuiz('${subj.id}')">بدء اختبار من ${QUESTIONS_PER_QUIZ} أسئلة</button>
+        `;
+        subjectsContainer.appendChild(card);
+      });
+    }
+
+    // -----------------------
+    // بدء الاختبار لمقرر معين
+    // -----------------------
+    function startQuiz(subjectId) {
+      currentSubject = subjects.find(s => s.id === subjectId);
+      if (!currentSubject) return;
+
+      // اختيار عشوائي لعدد من الأسئلة
+      quizQuestions = shuffleArray([...currentSubject.questions]).slice(
+        0,
+        QUESTIONS_PER_QUIZ
+      );
+      currentIndex = 0;
+      correctCount = 0;
+      responseTimes = [];
+      resultsSection.classList.add("hidden");
+
+      quizTitle.textContent = `اختبار: ${currentSubject.title}`;
+      quizMeta.textContent = `عدد الأسئلة في هذا الاختبار: ${QUESTIONS_PER_QUIZ}`;
+
+      document.getElementById("subjectSelection").classList.remove("hidden");
+      quizSection.classList.remove("hidden");
+
+      showQuestion();
+    }
+
+    // -----------------------
+    // عرض سؤال واحد
+    // -----------------------
+    function showQuestion() {
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+
+      quizBody.innerHTML = "";
+
+      const wrapper = document.createElement("div");
+
+      const header = document.createElement("div");
+      header.className = "question-header";
+      header.innerHTML = `
+        <div>السؤال ${currentIndex + 1} من ${quizQuestions.length}</div>
+        <div class="timer">زمن السؤال: <span id="timeSpent">0.0</span> ث</div>
+      `;
+
+      const textEl = document.createElement("div");
+      textEl.className = "question-text";
+      textEl.textContent = q.text;
+
+      const optionsList = document.createElement("ul");
+      optionsList.className = "options";
+
+      q.options.forEach((opt, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <label>
+            <input type="radio" name="option" value="${idx}">
+            ${opt}
+          </label>
+        `;
+        optionsList.appendChild(li);
+      });
+
+      const actions = document.createElement("div");
+      const nextBtnLabel =
+        currentIndex === quizQuestions.length - 1 ? "إنهاء الاختبار" : "السؤال التالي";
+
+      actions.innerHTML = `
+        <button class="btn btn-secondary" type="button" onclick="cancelQuiz()">إنهاء بدون حفظ</button>
+        <button class="btn btn-primary" type="button" onclick="submitAnswer()">${nextBtnLabel}</button>
+      `;
+
+      wrapper.appendChild(header);
+      wrapper.appendChild(textEl);
+      wrapper.appendChild(optionsList);
+      wrapper.appendChild(actions);
+
+      quizBody.appendChild(wrapper);
+
+      // بدء توقيت السؤال
+      questionStartTime = Date.now();
+      startTimerDisplay();
+    }
+
+    // عرض الوقت المستغرق على الشاشة
+    let timerInterval = null;
+    function startTimerDisplay() {
+      clearInterval(timerInterval);
+      const timeSpan = document.getElementById("timeSpent");
+      timerInterval = setInterval(() => {
+        if (!questionStartTime || !timeSpan) return;
+        const diff = (Date.now() - questionStartTime) / 1000;
+        timeSpan.textContent = diff.toFixed(1);
+      }, 100);
+    }
+
+    // -----------------------
+    // إرسال الإجابة
+    // -----------------------
+    function submitAnswer() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (!selected) {
+        alert("اختر إجابة أولًا.");
+        return;
+      }
+
+      const q = quizQuestions[currentIndex];
+      const answerIndex = parseInt(selected.value, 10);
+      const isCorrect = answerIndex === q.correctIndex;
+      if (isCorrect) correctCount++;
+
+      // حساب زمن الإجابة
+      const elapsed = (Date.now() - questionStartTime) / 1000;
+      responseTimes.push(elapsed);
+      clearInterval(timerInterval);
+
+      currentIndex++;
+      if (currentIndex < quizQuestions.length) {
+        showQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // -----------------------
+    // إنهاء الاختبار
+    // -----------------------
+    function finishQuiz() {
+      quizSection.classList.add("hidden");
+      showResults();
+    }
+
+    function cancelQuiz() {
+      if (confirm("متأكد من إنهاء الاختبار بدون حفظ النتائج؟")) {
+        quizSection.classList.add("hidden");
+      }
+    }
+
+    // -----------------------
+    // حساب التقدير والتشتّت
+    // -----------------------
+    function showResults() {
+      const total = quizQuestions.length;
+      const percentage = (correctCount / total) * 100;
+
+      const gradeInfo = getLetterGrade(percentage);
+
+      // متوسط زمن الإجابة
+      const avgTime =
+        responseTimes.reduce((sum, t) => sum + t, 0) / responseTimes.length || 0;
+
+      // نسبة الأسئلة البطيئة مقارنة بمتوسط الطالب نفسه
+      const slowThreshold = avgTime * 1.5;
+      const slowCount = responseTimes.filter(t => t > slowThreshold).length;
+      const distractionPercent = (slowCount / responseTimes.length) * 100 || 0;
+
+      let distractionLevel = "";
+      let tagClass = "";
+      if (distractionPercent < 25) {
+        distractionLevel = "تشتّت منخفض";
+        tagClass = "tag-success";
+      } else if (distractionPercent < 50) {
+        distractionLevel = "تشتّت متوسط";
+        tagClass = "tag-warning";
+      } else {
+        distractionLevel = "تشتّت مرتفع";
+        tagClass = "tag-danger";
+      }
+
+      resultsSubject.textContent = `المقرر: ${currentSubject.title}`;
+
+      resultsBody.innerHTML = `
+        <div class="results-grid">
+          <div class="result-box">
+            <h4>الدرجة النهائية</h4>
+            <div>عدد الإجابات الصحيحة: ${correctCount} من ${total}</div>
+            <div>النسبة المئوية: ${percentage.toFixed(1)}٪</div>
+            <div class="tag">Letter Grade: ${gradeInfo.letter} | Grade Point: ${gradeInfo.point.toFixed(1)}</div>
+          </div>
+          <div class="result-box">
+            <h4>تحليل سرعة الإجابة</h4>
+            <div>متوسط زمن الإجابة لديك: ${avgTime.toFixed(1)} ثانية لكل سؤال</div>
+            <div>نسبة الأسئلة البطيئة مقارنة بمتوسطك: ${distractionPercent.toFixed(1)}٪</div>
+            <div class="tag ${tagClass}">${distractionLevel}</div>
+          </div>
+          <div class="result-box">
+            <h4>ملاحظات تربوية مقترحة</h4>
+            <ul style="margin:0; padding-right:18px; font-size:0.85rem;">
+              <li>يمكن استخدام هذه النتائج كأساس لبناء خطة فردية لدعم الطالب المتعثر.</li>
+              <li>يمكن تكرار الاختبار مع وحدات أخرى من المنهج أو إضافة مناهج جديدة بنفس المعايير.</li>
+              <li>مؤشر التشتّت مبني على مقارنة كل سؤال بمتوسط زمنك الشخصي، وليس بزمن ثابت للجميع.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="startQuiz(currentSubject.id)">إعادة اختبار جديد بنفس المقرر</button>
+          <button class="btn btn-secondary" onclick="scrollToTop()">العودة لاختيار مقرر آخر</button>
+        </div>
+      `;
+
+      resultsSection.classList.remove("hidden");
+    }
+
+    // مقياس التقدير بالحروف كما في الصورة
+    function getLetterGrade(percentage) {
+      let letter = "F";
+      let point = 0.0;
+
+      if (percentage >= 94) {
+        letter = "A"; point = 4.0;
+      } else if (percentage >= 90) {
+        letter = "A-"; point = 3.7;
+      } else if (percentage >= 87) {
+        letter = "B+"; point = 3.3;
+      } else if (percentage >= 83) {
+        letter = "B"; point = 3.0;
+      } else if (percentage >= 80) {
+        letter = "B-"; point = 2.7;
+      } else if (percentage >= 77) {
+        letter = "C+"; point = 2.3;
+      } else if (percentage >= 73) {
+        letter = "C"; point = 2.0;
+      } else if (percentage >= 70) {
+        letter = "C-"; point = 1.7;
+      } else if (percentage >= 67) {
+        letter = "D+"; point = 1.3;
+      } else if (percentage >= 60) {
+        letter = "D"; point = 1.0;
+      } else {
+        letter = "F"; point = 0.0;
+      }
+
+      return { letter, point };
+    }
+
+    // دالة خلط بسيطة
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // بدء الصفحة
+    renderSubjects();
+  </script>
+</body>
+</html>
